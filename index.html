@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5e8ef">
+  <meta name="description" content="CicloCare: bienestar y educación menstrual.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>CicloCare</title>
+  <style>
+    :root{--pink:#b96d91;--pale:#f8edf2;--lav:#eeeafa;--ink:#342b35;--muted:#766c77}
+    *{box-sizing:border-box}body{margin:0;background:#fffafd;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:22px 18px;background:linear-gradient(135deg,var(--pale),var(--lav));text-align:center}
+    header h1{margin:0;color:#995575;font-size:2rem}header p{margin:7px 0 0;color:var(--muted)}
+    nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white;position:sticky;top:0;border-bottom:1px solid #eee}
+    nav button{border:0;border-radius:20px;padding:10px 14px;background:var(--pale);color:#70465b;white-space:nowrap;font-weight:600}
+    main{max-width:850px;margin:auto;padding:18px}
+    .hero,.card{background:white;border:1px solid #f0e5eb;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #50334b0b}
+    .hero{background:linear-gradient(135deg,#fff4f8,#f6f2ff)}h2{margin-top:0;color:#925875}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    .tag{display:inline-block;padding:5px 10px;border-radius:20px;background:var(--lav);color:#695b8b;font-size:.85rem}
+    button.action{background:var(--pink);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700}
+    .muted{color:var(--muted);font-size:.92rem}footer{text-align:center;padding:25px;color:var(--muted);font-size:.85rem}
+    .hidden{display:none}ul{padding-left:20px}a{color:#965575}
+  </style>
+</head>
+<body>
+<header><h1>✿ CicloCare</h1><p>Conoce tu ciclo. Cuida tu bienestar.</p></header>
+<nav aria-label="Navegación principal">
+  <button data-page="inicio">Inicio</button><button data-page="calendario">Calendario</button>
+  <button data-page="aprende">Aprende</button><button data-page="asistente">Asistente</button><button data-page="privacidad">Privacidad</button>
+</nav>
+<main>
+  <section id="inicio" class="page">
+    <div class="hero"><span class="tag">Bienestar menstrual</span><h2>Tu espacio de información y autocuidado</h2>
+      <p>CicloCare busca ayudarte a comprender el ciclo menstrual con información clara, respetuosa y fácil de consultar.</p>
+      <p class="muted">Esta versión es una demostración. No guarda registros ni reemplaza la orientación de profesionales de salud.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><h2>Calendario</h2><p>Explora cómo podría organizarse un calendario del ciclo.</p><button class="action" data-go="calendario">Ver sección</button></article>
+      <article class="card"><h2>Aprende</h2><p>Consulta conceptos generales sobre menstruación y bienestar.</p><button class="action" data-go="aprende">Aprender</button></article>
+      <article class="card"><h2>Asistente</h2><p>Vista de ejemplo de un asistente educativo.</p><button class="action" data-go="asistente">Abrir</button></article>
+    </div>
+  </section>
+  <section id="calendario" class="page hidden"><div class="card"><h2>Calendario de ejemplo</h2><p>En una versión futura podrás consultar y registrar fechas de forma privada, cuando exista un sistema seguro.</p><p class="muted">No introduzcas aquí fechas ni datos personales: esta demostración no ofrece almacenamiento protegido.</p></div></section>
+  <section id="aprende" class="page hidden"><div class="grid">
+    <article class="card"><h2>El ciclo menstrual</h2><p>El ciclo comprende cambios hormonales y físicos que preparan el cuerpo para un posible embarazo. Su duración puede variar.</p></article>
+    <article class="card"><h2>Menstruación</h2><p>Es el sangrado que ocurre cuando el revestimiento del útero se desprende. La experiencia puede ser diferente en cada persona.</p></article>
+    <article class="card"><h2>Cuándo consultar</h2><p>Si hay dolor intenso, sangrado muy abundante, desmayo o síntomas que preocupan, es importante buscar orientación médica.</p></article>
+  </div></section>
+  <section id="asistente" class="page hidden"><div class="card"><h2>Asistente educativo</h2><p>Esta pantalla es solo una maqueta. El chatbot todavía no está conectado a inteligencia artificial.</p><p class="muted">En el futuro se diseñará con límites claros y fuentes confiables de salud.</p></div></section>
+  <section id="privacidad" class="page hidden"><div class="card"><h2>Privacidad y seguridad</h2><ul><li>No hay cuentas ni inicio de sesión.</li><li>No se almacenan datos de salud.</li><li>No existe conexión con parejas ni acceso de terceros.</li><li>No uses esta demostración para registrar información íntima o personal.</li></ul><p>Antes de incorporar datos reales, CicloCare necesitará autenticación, almacenamiento protegido, controles de acceso y opciones para eliminar los datos.</p></div></section>
+</main>
+<footer>CicloCare · Prototipo educativo gratuito · Versión de demostración</footer>
+<script>
+  function show(id){document.querySelectorAll('.page').forEach(s=>s.classList.toggle('hidden',s.id!==id));window.scrollTo(0,0)}
+  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script>
+</body></html>
